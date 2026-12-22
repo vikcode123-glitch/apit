@@ -258,3 +258,95 @@ h1 {
     animation: none;
   }
 }
+
+.navbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 12px 24px;
+  background: var(--bg-surface, #ffffff);
+  border-bottom: 1px solid var(--border, #dce0ed);
+}
+
+.nav-brand {
+  font-size: 18px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--text-secondary, #667085);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.nav-link.active {
+  background: var(--primary-soft, #e7e9fc);
+  color: var(--primary-action, #4659ae);
+}
+
+.nav-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.role-chip {
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--primary-soft, #e7e9fc);
+  padding: 5px 9px;
+  border-radius: 20px;
+}
+
+.nav-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--success-soft, #e2f3e9);
+  color: var(--success, #23734d);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.logout-button {
+  min-height: 44px;
+  border: 1px solid var(--border, #dce0ed);
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: var(--bg-surface, #ffffff);
+  color: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+  .nav-links {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .nav-profile {
+    margin-left: auto;
+  }
+}

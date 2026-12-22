@@ -1,4 +1,5 @@
 import { Outlet } from "react-router-dom";
+
 import NavBar from "../organisms/NavBar";
 
 export default function AppShell() {
@@ -6,7 +7,7 @@ export default function AppShell() {
     <>
       <NavBar />
 
-      <main className="page-container">
+      <main className="app-content">
         <Outlet />
       </main>
     </>
