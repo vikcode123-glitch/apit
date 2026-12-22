@@ -1,28 +1,37 @@
-import app from "./app.js";
+import express from "express";
+import cors from "cors";
 
 import { env } from "./config/env.js";
 
+import healthRoutes from "./routes/health.routes.js";
+
 import {
-  connectDatabase
-} from "./config/database.js";
+  notFound,
+  errorHandler
+} from "./middleware/error.middleware.js";
 
-async function startServer() {
-  try {
-    await connectDatabase();
+const app = express();
 
-    app.listen(env.port, () => {
-      console.log(
-        `Server running on port ${env.port}`
-      );
-    });
-  } catch (error) {
-    console.error(
-      "Server startup failed:",
-      error.message
-    );
+app.disable("x-powered-by");
 
-    process.exit(1);
-  }
-}
+app.use(
+  cors({
+    origin: env.clientUrl
+  })
+);
 
-startServer();
+app.use(
+  express.json({
+    limit: "100kb"
+  })
+);
+
+app.use("/api/v1/health", healthRoutes);
+
+// Future API routes will be registered here.
+
+// These must remain after all API routes.
+app.use(notFound);
+app.use(errorHandler);
+
+export default app;

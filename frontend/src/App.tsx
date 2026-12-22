@@ -1,4 +1,6 @@
 import { lazy, Suspense } from "react";
+import ToastContainer from
+  "./components/organisms/ToastContainer";
 
 import {
   BrowserRouter,
@@ -25,6 +27,7 @@ const PlaceholderPage = lazy(
 export default function App() {
   return (
     <BrowserRouter>
+      <ToastContainer />
       <Suspense fallback={<p>Loading page...</p>}>
         <Routes>
           <Route element={<AppShell />}>

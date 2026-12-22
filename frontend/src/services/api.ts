@@ -1,7 +1,8 @@
 import {
-  createApi,
-  fetchBaseQuery
+  createApi
 } from "@reduxjs/toolkit/query/react";
+
+import { baseQuery } from "./baseQuery";
 
 interface HealthResponse {
   status: "UP" | "DOWN";
@@ -13,9 +14,16 @@ interface HealthResponse {
 export const api = createApi({
   reducerPath: "api",
 
-  baseQuery: fetchBaseQuery({
-    baseUrl: import.meta.env.VITE_API_BASE_URL
-  }),
+  baseQuery,
+
+  tagTypes: [
+    "User",
+    "Request",
+    "Workflow",
+    "Notification",
+    "Delegation",
+    "Audit"
+  ],
 
   endpoints: (builder) => ({
     getHealth: builder.query<HealthResponse, void>({
